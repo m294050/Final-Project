@@ -1,25 +1,14 @@
 import pygame
 from pygame.sprite import Sprite
+from background import Background
 
-class Obstacles(Sprite):
-    def __init__(self, image, speed, position):
-        super().__init__()
-        self.image = image
-        self.rect = self.image.get_rect()
-        self.rect.x = position
-        self.rect.y = 0
-        self.x = float(self.rect.x)
-        self.speed = speed
+class Obstacles(Background):
+    time = 0
+    objects = ['fallen_log', 'hanging_vines', 'lava_pit', 'stump_short', 'stump_tall', 'thorn_bush', 'volcanic_boulder']
+    object_speed = 1
+    
+    def __init__(self, image, speed, x_position, y_position):
+        super().__init__(image, speed, x_position)
+        self.rect.bottom = y_position # pygame rect attrbitue
 
-    def check_disappeared(self):
-        if self.x <= -self.rect.width:
-            return True
-        else:
-            return False
-        
-    def update(self):
-        self.x -= self.speed
-        self.rect.x = self.x
-
-# child class of bckground
-# use enemy fish or block game as start
+# child class of bckground. like electric car to car
