@@ -1,12 +1,12 @@
 import pygame
 from pygame.sprite import Sprite
 
+bg_time = 0
+layers = ['sky', 'volcano', 'far_jungle', 'mid_jungle', 'ground', 'foreground']
+speeds = [0, .2, .4, .6, 1, 1.4]
+
 class Background(Sprite):
-    # background components
-    time = 0
-    layers = ['sky', 'volcano', 'far_jungle', 'mid_jungle', 'ground', 'foreground']
-    speeds = [0, .2, .4, .6, 1, 1.4]
-    
+    # background components  
     def __init__(self, image, speed, position):
         super().__init__()
         self.image = image
