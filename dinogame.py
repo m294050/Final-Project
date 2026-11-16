@@ -3,8 +3,11 @@ import sys
 from background import *
 from obstacles import *
 from player import *
+## from enemy import *
 import time
 import random
+
+pygame.display.set_caption("Dino Game")
 
 class Dinogame:
     def __init__(self):
@@ -37,7 +40,36 @@ class Dinogame:
         image = pygame.image.load(path).convert_alpha()
         image_fixed = image.subsurface((0, 0, 128, 108)) # subsurface to get a image from sheet
         self.player.add(Player(image_fixed, 100, 530))
-                        
+     
+    """
+    def start_game(self):
+        title = pygame.font.Font("orange juice 2.0.ttf", 100)
+        text = title.render("Dino Game", True, (0,0,0))
+        text_rect = text.get_rect()
+        text_rect.center = (320, 280)
+
+        subtitle = pygame.font.Font("orange juice 2.0.ttf", 25)
+        subtext = subtitle.render("Press Spacebar to Begin", True, (0,0,0))
+        subtext_rect = subtext.get_rect()
+        subtext_rect.center = (320, 360)
+
+        # Game Intro
+        homescreen = True
+        game = False
+        overscreen = False
+        while homescreen:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                quit_game()
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                homescreen = False
+                game = True
+
+        screen.fill((0, 255, 255))
+        screen.blit(text, (text_rect))
+        screen.blit(subtext, (subtext_rect))
+            
+    """            
             
     def run_game(self):
         while True:
@@ -45,6 +77,8 @@ class Dinogame:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                    
+                ### if 
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
                     for item in self.player.sprites():
                         item.jump() # jump
@@ -68,20 +102,64 @@ class Dinogame:
             # PLAYER MOVEMENT
             self.player.update()
             
-            
             # draw on screen
             self.screen.fill((0,0,0))
             self.background.draw(self.screen)
             self.obstacles.draw(self.screen)
             self.player.draw(self.screen)
+            
+            """
+            for enemy in enemies:
+                if enemy.rect.colliderect((hero.rect)): ## if this is true
+                    if enemy.hit:
+                        enemy.hit = False
+                        enemy.hit_counter += 1
+                        pygame.mixer.Sound.play(hit_sound)
+                        if enemy.hit_counter == 1:
+                            hit_list.append(enemy)
+                        if len(hit_list) == len(enemies):
+                            pygame.mixer.Sound.play(game_over_sound)
+                            game = False
+                            overscreen = True
+
+                else:
+                    enemy.hit = True   
+            """
                         
             pygame.display.flip()
             self.clock.tick(60)
             
-            
+    """
+    def end_game(self):
+        exit_title = pygame.font.Font("orange juice 2.0.ttf", 100)
+        exit_text = exit_title.render("Game Over :(", True, (0,0,0))
+        exit_text_rect = exit_text.get_rect()
+        exit_text_rect.center = (320, 280)
 
+        exit_subtitle = pygame.font.Font("orange juice 2.0.ttf", 25)
+        exit_subtext = exit_subtitle.render("Press Spacebar to Exit", True, (0,0,0))
+        exit_subtext_rect = exit_subtext.get_rect()
+        exit_subtext_rect.center = (320, 360)
+        
+    while overscreen:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            quit_game()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            overscreen = False
+
+    screen.fill((255, 0, 0))
+    screen.blit(exit_text, (exit_text_rect))
+    screen.blit(exit_subtext, (exit_subtext_rect))
+    pygame.display.flip()
+
+quit_game()
+
+    """
 
 pygame.init()
 
 dino_game = Dinogame()
+# dino_game.start_game()
 dino_game.run_game()
+# dino_game.end_game)()

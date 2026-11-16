@@ -2,7 +2,6 @@ import pygame
 from pygame.sprite import Sprite
 from background import Background
 
-ob_time = 0
 objects = ['fallen_log', 'lava_pit', 'stump_short', 'stump_tall', 'thorn_bush', 'volcanic_boulder']
 object_speed = 1
 
