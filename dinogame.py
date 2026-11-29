@@ -17,33 +17,6 @@ clock = pygame.time.Clock()
 obstacles = pygame.sprite.Group()
 player = pygame.sprite.Group()
 
-def restart_game():
-    background.empty
-    obstacles.empty()
-    player.empty()
-
-    # GET BACKGROUND FROM FILE
-    for i in range(len(layers)):
-        path = f'assets/backgrounds/day/{layers[i]}.png'
-        image = pygame.image.load(path).convert_alpha()
-        speed = speeds[i]
-        background.add(Background(image, speed, 0))
-        background.add(Background(image, speed, image.get_width()))
-
-    # OBSTACLES
-    x = 680 # off screen generation
-    for i in range(len(objects)):
-        path = f'assets/obstacles/{objects[i]}.png'
-        image = pygame.image.load(path).convert_alpha()            
-        x += random.randint(240, 560) # random between those added for next object
-        obstacles.add(Obstacles(image, object_speed, x, 530))
-    
-    # PLAYER
-    path = f'assets/player/dino_run_normal.png'
-    image = pygame.image.load(path).convert_alpha()
-    image_fixed = image.subsurface((0, 0, 128, 108)) # subsurface to get a image from sheet
-    player.add(Player(image_fixed, 100, 530))
-
 # start
 def start_game():
     title = pygame.font.Font("daydream.otf", 100)
@@ -80,36 +53,41 @@ def play_game():
                 for item in player.sprites():
                     item.jump() # jump
     
-    # BACKGROUND MOVEMENT
-    background.update()
-    for item in background.sprites():
-        item.speed *= 1.001
-        if item.check_disappeared():
-            item.x += (2 * item.rect.width)
-            item.rect.x = item.x
-            
-    # OBSTACLE MOVEMENT
-    obstacles.update()
-    for item in self.obstacles.sprites():
-        item.speed *= 1.001
-        if item.check_disappeared():
-            item.x += 680 + random.randint(130, 720)
-            item.rect.x = item.x
-            
-    # PLAYER MOVEMENT AND DEATH
-    player.update()
-    if pygame.sprite.groupcollide(play, obstacles, False, False):
-        return
-    
-    # draw on screen
-    screen.fill((0,0,0))
-    background.draw(screen)
-    obstacles.draw(screen)
-    player.draw(screen)
-    pygame.display.flip()
-    clock.tick(60)
+        # BACKGROUND MOVEMENT
+        background.update()
+        for item in background.sprites():
+            item.speed *= 1.001
+            if item.check_disappeared():
+                item.x += (2 * item.rect.width)
+                item.rect.x = item.x
+                
+        # OBSTACLE MOVEMENT
+        obstacles.update()
+        for item in obstacles.sprites():
+            item.speed *= 1.001
+            if item.check_disappeared():
+                marker = 640
+                for obstacle in obstacles.sprites():
+                    if obstacle.rect.right > marker: # screen size
+                        marker = obstacle.rect.right
+                item.x += marker + random.randint(320, 580) # next obstacle spawns
+                item.rect.x = item.x
+                
+        # PLAYER MOVEMENT AND DEATH
+        player.update()
+        if pygame.sprite.groupcollide(player, obstacles, False, False, pygame.sprite.collide_mask):
+            # pygame.mixer.Sound.play(game_over_sound)
+            return ## checks if the sprites hit each other
+        
+        # draw on screen
+        screen.fill((0,0,0))
+        background.draw(screen)
+        obstacles.draw(screen)
+        player.draw(screen)
+        pygame.display.flip()
+        clock.tick(60)
 
-def end_game(self):
+def end_game():
     exit_title = pygame.font.Font("daydream.otf", 100)
     exit_text = exit_title.render("Game Over :(", True, (0,0,0))
     exit_text_rect = exit_text.get_rect()
@@ -129,11 +107,38 @@ def end_game(self):
                 pygame.quit()
                 sys.exit()
 
-    screen.fill((255, 0, 0))
-    screen.blit(exit_text, (exit_text_rect))
-    screen.blit(exit_subtext, (exit_subtext_rect))
-    pygame.display.flip()
-    clock.tick(60)
+        screen.fill((255, 0, 0))
+        screen.blit(exit_text, (exit_text_rect))
+        screen.blit(exit_subtext, (exit_subtext_rect))
+        pygame.display.flip()
+        clock.tick(60)
+        
+def restart_game():
+    background.empty()
+    obstacles.empty()
+    player.empty()
+
+    # GET BACKGROUND FROM FILE
+    for i in range(len(layers)):
+        path = f'assets/backgrounds/day/{layers[i]}.png'
+        image = pygame.image.load(path).convert_alpha()
+        speed = speeds[i]
+        background.add(Background(image, speed, 0))
+        background.add(Background(image, speed, image.get_width()))
+
+    # OBSTACLES
+    x = 680 # off screen generation
+    for i in range(len(objects)):
+        path = f'assets/obstacles/{objects[i]}.png'
+        image = pygame.image.load(path).convert_alpha()            
+        obstacles.add(Obstacles(image, object_speed, x, 530))
+        x += image.get_width() + random.randint(320, 580) # random between those added for next object
+
+    # PLAYER
+    path = f'assets/player/dino_run_normal.png'
+    image = pygame.image.load(path).convert_alpha()
+    image_fixed = image.subsurface((0, 0, 128, 108)) # subsurface to get a image from sheet
+    player.add(Player(image_fixed, 100, 530))
 
 start_game()
 while True:
