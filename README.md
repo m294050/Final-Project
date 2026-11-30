@@ -2,7 +2,8 @@ Made by Troy Marinshaw
 
 Name: Apocalypse Dino 
 
-About: The world is ending but this time you are armed. Shoot your way through the apocalypse and survive for as long as possible.  
+About: 
+The world is ending but this time you are armed. Shoot your way through the apocalypse and survive for as long as possible.  
 
 How to play:
 
