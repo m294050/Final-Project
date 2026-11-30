@@ -1,22 +1,16 @@
 import pygame
 import math
 
-"""
-PROJECTILE_SPEED = 2
-
 class Projectile(pygame.sprite.Sprite):
-    def __init__(self,position, vx, vy):
+    def __init__(self,image, position, vx, vy):
         super().__init__()
-        self.orig_image = pygame.image.load('projectile.png')
-        self.orig_image.set_colorkey((255,0,255))
         angle = math.degrees(math.atan2(-vy, vx))
-        self.image = pygame.transform.rotate(self.orig_image, angle)
+        self.image = pygame.transform.rotate(image, angle)
         self.rect = self.image.get_rect(center=position)
         self.x = position[0]
         self.y = position[1]
         self.vx = vx
         self.vy = vy
-        # theta = artctan (delta y/delta x)
         
     def update(self):
         self.vy += .1
@@ -26,5 +20,4 @@ class Projectile(pygame.sprite.Sprite):
         self.rect.center = (int(self.x), int(self.y))
         if self.rect.top > 640 or self.rect.bottom < 0 or self.rect.right < 0 or self.rect.left > 640:
             self.kill()
-"""
 

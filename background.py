@@ -1,9 +1,8 @@
 import pygame
 from pygame.sprite import Sprite
 
-bg_time = 0
 layers = ['sky', 'volcano', 'far_jungle', 'mid_jungle', 'ground', 'foreground']
-speeds = [0, .2, .4, .6, 1, 1.4]
+speeds = [0, 1, 2, 3, 5, 7]
 
 class Background(Sprite):
     # background components  

@@ -2,8 +2,8 @@ import pygame
 from pygame.sprite import Sprite
 from background import Background
 
-objects = ['fallen_log', 'lava_pit', 'stump_short', 'stump_tall', 'thorn_bush', 'volcanic_boulder']
-object_speed = 1
+objects = ['fallen_log', 'hanging_vines', 'lava_pit', 'stump_short', 'stump_tall', 'thorn_bush', 'volcanic_boulder']
+object_speed = 5
 
 class Obstacles(Background):
     def __init__(self, image, speed, x_position, y_position):
