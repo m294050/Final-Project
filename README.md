@@ -1,9 +1,12 @@
 Made by Troy Marinshaw
 
-About:
+Name: Apocalypse Dino 
 
- - The no internet Dino stopped by USNA and learned about the magic of guns. 
- - He's back for blood as the world ends and will shoot his way out of death
+About: The world is ending but this time you are armed. Shoot your way through the apocalypse and survive for as long as possible.  
+
+How to play:
+
+Use space bar to jump. click and use trackpad or mouse to aim and fire gun. Destroying an obstacle gives 100 points. Hitting an obstacle will end the game. You can retry by pressing g. You can exit by pressing space. 
 
 Achievements:
  - Mouse Master (Rifle Shooting)
@@ -27,6 +30,3 @@ Achievements:
  - Graphics, font, and audio made with Generative AI
  - Code made with the help of Python Crash Course Third Edition (Eric Matthes)
  - Code made with the help of lesson materials and labs 1-10
- 
- 
- 
