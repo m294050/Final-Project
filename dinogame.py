@@ -3,7 +3,6 @@ import sys
 from background import *
 from obstacles import *
 from player import *
-## from enemy import *
 from projectile import *
 from turret import *
 from game_stats import GameStats
@@ -93,7 +92,7 @@ def play_game():
         # BACKGROUND MOVEMENT
         background.update()
         for item in background.sprites():
-            item.speed *= 1.0001
+            item.speed *= 1.0002
             if item.check_disappeared():
                 item.x += (2 * item.rect.width)
                 item.rect.x = item.x
@@ -113,7 +112,7 @@ def play_game():
         # OBSTACLE MOVEMENT
         obstacles.update()
         for item in obstacles.sprites():
-            item.speed *= 1.0001
+            item.speed *= 1.0002
             if item.check_disappeared():
                 marker = 640
                 for obstacle in obstacles.sprites():
@@ -125,7 +124,8 @@ def play_game():
         # PLAYER MOVEMENT AND DEATH
         player.update()
         for body in player.sprites(): # attach gun to dino
-            turret.update((body.rect.centerx + 10, body.rect.centery + 10)) 
+            turret.update((body.rect.centerx + 25, body.rect.centery + 10))
+            # object 1, object 2, delete, delete, collide_mask (for better collisions. not rect)
         if pygame.sprite.groupcollide(player, obstacles, False, False, pygame.sprite.collide_mask):
             pygame.mixer.Sound.stop(music)
             pygame.mixer.Sound.play(game_over_sfx)
@@ -203,8 +203,8 @@ def get_stored_high_score():
 
 def save_high_score(high_score):
     filename = 'high_score.json'
-    with open(filename, 'w') as f_obj:
-        json.dump(high_score, f_obj)
+    with open(filename, 'w') as f_obj: # open high_score.json
+        json.dump(high_score, f_obj) # write in highscore.json
         
 def restart_game():
     background.empty()

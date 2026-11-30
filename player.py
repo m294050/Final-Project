@@ -12,7 +12,7 @@ class Player(Sprite):
         self.jumping_images = jumping_images
         self.frame = 0
         self.frame_index = 0
-        self.image = self.images[self.frame]
+        self.image = self.images[self.frame] # list
         self.rect = self.image.get_rect()
         self.rect.x = x_position
         self.rect.bottom = y_position
@@ -32,7 +32,7 @@ class Player(Sprite):
         self.vy += .5 # gravity
         self.y += self.vy
         self.rect.y = int(self.y)
-        if self.rect.bottom >= self.ground: # prevent dino from falling into oblivion
+        if self.rect.bottom >= self.ground: # glue dino to ground
             self.rect.bottom = self.ground
             self.y = float(self.rect.y)
             self.vy = 0
@@ -46,7 +46,7 @@ class Player(Sprite):
                 
     def animate(self):
         self.frame_index += 1
-        if self.frame_index >= 6:
+        if self.frame_index >= 4:
             self.frame_index = 0
             self.frame +=1
             if self.frame >= len(self.images):
